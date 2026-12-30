@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Objectif nage — Maîtrisez votre allure.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121826"/>
+      <stop offset="1" stop-color="#0B1120"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6C63FF" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#6C63FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2EC4B6" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#2EC4B6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6C63FF"/>
+      <stop offset="1" stop-color="#2EC4B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="420" fill="url(#glowA)"/>
+  <circle cx="220" cy="600" r="380" fill="url(#glowB)"/>
+  <g transform="translate(96 150)">
+    <rect width="132" height="132" rx="32" fill="url(#mark)"/>
+    <g transform="translate(0 0) scale(2.0625)">
+      <path d="M9 37.5c5.6-7.6 11.6-7.8 17.6-3.2 5.6 4.3 11.4 4.2 16.8-1.8 3.6-4 7.4-5.2 11.6-3.6" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+      <path d="M9 47c5.6-6.8 11.6-7 17.6-2.7 5.6 3.8 11.4 3.7 16.8-1.6 3.6-3.5 7.4-4.6 11.6-3.2" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <circle cx="43.5" cy="19.5" r="5" fill="#F8FAFC"/>
+      <path d="M22 25.5c4.6-2.4 9.4-2.2 13.6.8" fill="none" stroke="#F8FAFC" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <text x="166" y="76" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" fill="#F8FAFC" letter-spacing="-1.5">Objectif nage</text>
+    <text x="4" y="238" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#F8FAFC">Maîtrisez votre allure.</text>
+    <text x="4" y="300" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" fill="#A7B1C6">Calculateur de temps de passage · Bassins 25 m et 50 m</text>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#F8FAFC">
+      <rect x="4" y="346" width="196" height="56" rx="28" fill="rgba(108,99,255,.22)" stroke="rgba(108,99,255,.55)"/>
+      <text x="102" y="381" text-anchor="middle">Temps de passage</text>
+      <rect x="214" y="346" width="196" height="56" rx="28" fill="rgba(46,196,182,.16)" stroke="rgba(46,196,182,.5)"/>
+      <text x="312" y="381" text-anchor="middle">Historique local</text>
+      <rect x="424" y="346" width="196" height="56" rx="28" fill="rgba(248,250,252,.08)" stroke="rgba(248,250,252,.22)"/>
+      <text x="522" y="381" text-anchor="middle">Analyse</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "name": "Objectif nage — Maîtrisez votre allure.",
+  "short_name": "Objectif nage",
+  "description": "Objectif nage : calculez vos temps de passage en natation, enregistrez vos objectifs et analysez vos courses. Bassins de 25 m et 50 m.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121826",
+  "theme_color": "#121826",
+  "categories": ["sports", "health", "fitness"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

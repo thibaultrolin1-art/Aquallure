@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Objectif nage — Maîtrisez votre allure.</title>
+    <meta
+      name="description"
+      content="Objectif nage : calculez vos temps de passage en natation (bassins de 25 m et 50 m), enregistrez vos objectifs chronométriques et analysez vos courses."
+    />
+    <meta name="theme-color" content="#121826" />
+    <meta property="og:title" content="Objectif nage — Maîtrisez votre allure." />
+    <meta
+      property="og:description"
+      content="Calculateur de temps de passage, historique et analyse de performances en natation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/img/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="assets/vendor/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/vendor/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+   <!-- Bouton d'installation Aquallure -->
+    <button id="installApp" class="install-app-btn" hidden>
+      ↓ Installer Aquallure
+    </button>  
+    <div class="ambient" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <div class="app-shell">
+      <!-- ===================== NAVIGATION ===================== -->
+      <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+        <div class="sidebar-head">
+          <a class="brand" href="#/dashboard" aria-label="Objectif nage — tableau de bord">
+            <img class="brand-mark" src="assets/img/logo-mark.svg" width="40" height="40" alt="" />
+            <span class="brand-text">
+              <strong>Objectif <span>nage</span></strong>
+              <small>Maîtrisez votre allure.</small>
+            </span>
+          </a>
+          <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Fermer le menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Pages">
+          <p class="nav-label">Navigation</p>
+          <a class="nav-item" href="#/dashboard" data-route="dashboard">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" /></svg>
+            <span>Tableau de bord</span>
+          </a>
+          <a class="nav-item" href="#/calculateur" data-route="calculateur">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3" /><path d="M8 7h8" /><path d="M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" stroke-width="2.4" /></svg>
+            <span>Calculateur</span>
+          </a>
+          <a class="nav-item" href="#/historique" data-route="historique">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.2" /><path d="M3.5 3.5v4.7h4.7" /><path d="M12 7.5V12l3 1.8" /></svg>
+            <span>Historique</span>
+            <span class="nav-badge" id="navHistoryCount" hidden>0</span>
+          </a>
+          <a class="nav-item" href="#/analyse" data-route="analyse">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11" /><path d="M10 20V4" /><path d="M16 20v-6.5" /><path d="M2.5 20h19" /></svg>
+            <span>Analyse</span>
+          </a>
+          <a class="nav-item" href="#/parametres" data-route="parametres">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h9M17 6h3.5M3.5 12h2.5M10 12h10.5M3.5 18h10.5M18 18h2.5" /><circle cx="14.8" cy="6" r="2.2" /><circle cx="8" cy="12" r="2.2" /><circle cx="16" cy="18" r="2.2" /></svg>
+            <span>Paramètres</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="side-card">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Données locales</strong>
+              <small>Vos calculs restent dans ce navigateur. Aucun compte requis.</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+      <!-- ===================== CONTENU ===================== -->
+      <div class="main-wrap">
+        <header class="topbar">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <a class="brand brand-compact" href="#/dashboard" aria-label="Objectif nage — tableau de bord">
+            <img class="brand-mark" src="assets/img/logo-mark.svg" width="30" height="30" alt="" />
+            <strong>Objectif <span>nage</span></strong>
+          </a>
+          <span class="topbar-tag">Maîtrisez votre allure.</span>
+        </header>
+
+        <main id="main" class="main" tabindex="-1">
+          <!-- ============ TABLEAU DE BORD ============ -->
+          <section class="view" id="view-dashboard" data-view="dashboard" hidden>
+            <div class="hero card">
+              <div class="hero-glow" aria-hidden="true"></div>
+              <div class="hero-top">
+                <p class="eyebrow">Tableau de bord</p>
+                <p class="hero-date" id="dashDate">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></svg>
+                  <span id="dashDateText">–</span>
+                </p>
+              </div>
+              <h1 id="dashTitle">Bienvenue sur Objectif nage</h1>
+              <p class="hero-text" id="dashWelcome">
+                Préparez votre course, calculez vos temps de passage et suivez vos objectifs chronométriques.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#/calculateur">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3" /><path d="M8 7h8" /><path d="M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" stroke-width="2.4" /></svg>
+                  Calculer mes passages
+                </a>
+                <a class="btn btn-ghost" href="#/historique">Voir l'historique</a>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <article class="stat-card card">
+                <p class="stat-label">Calculs enregistrés</p>
+                <p class="stat-value num" id="dashCount">0</p>
+                <p class="stat-sub" id="dashCountSub">Aucun calcul pour le moment</p>
+              </article>
+              <article class="stat-card card">
+                <p class="stat-label">Dernier objectif</p>
+                <p class="stat-value num" id="dashLatest">–</p>
+                <p class="stat-sub" id="dashLatestSub">Aucun objectif enregistré</p>
+              </article>
+              <article class="stat-card card">
+                <p class="stat-label">Distance la plus travaillée</p>
+                <p class="stat-value num" id="dashFavorite">–</p>
+                <p class="stat-sub" id="dashFavoriteSub">Aucun calcul enregistré</p>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Derniers calculs</h2>
+                    <p class="panel-sub">Vos objectifs de course les plus récents.</p>
+                  </div>
+                  <a class="link" href="#/historique">Tout voir</a>
+                </header>
+                <div id="dashRecent"></div>
+              </article>
+
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Derniers objectifs chronométriques</h2>
+                    <p class="panel-sub">Temps visés par distance, du plus récent au plus ancien.</p>
+                  </div>
+                  <a class="link" href="#/analyse">Analyse</a>
+                </header>
+                <div id="dashGoals"></div>
+              </article>
+            </div>
+
+            <article class="card panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Aperçu des statistiques</h2>
+                  <p class="panel-sub">Répartition de vos calculs enregistrés par distance.</p>
+                </div>
+                <a class="link" href="#/analyse">Ouvrir l'analyse</a>
+              </header>
+              <div class="chart-box chart-box--short" id="dashChartWrap">
+                <canvas id="dashChart" aria-label="Répartition des calculs par distance" role="img"></canvas>
+              </div>
+              <div class="empty" id="dashChartEmpty" hidden>
+                <p>Les statistiques apparaîtront après votre premier calcul enregistré.</p>
+                <a class="btn btn-secondary btn-sm" href="#/calculateur">Faire un calcul</a>
+              </div>
+            </article>
+          </section>
+
+          <!-- ============ CALCULATEUR ============ -->
+          <section class="view" id="view-calculateur" data-view="calculateur" hidden>
+            <div class="page-head">
+              <p class="eyebrow">Calculateur</p>
+              <h1>Temps de passage</h1>
+              <p class="page-sub">Choisissez votre bassin, votre distance et votre temps objectif. Objectif nage répartit la course longueur par longueur.</p>
+            </div>
+
+            <form class="card form-card" id="calcForm" novalidate>
+              <div class="field">
+                <span class="field-label" id="basinLabel">Bassin</span>
+                <div class="seg" role="radiogroup" aria-labelledby="basinLabel">
+                  <label class="seg-opt">
+                    <input type="radio" name="basin" value="25" checked />
+                    <span><strong>25 m</strong><small>Petit bassin</small></span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="basin" value="50" />
+                    <span><strong>50 m</strong><small>Grand bassin</small></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="distanceLabel">Distance</span>
+                <div class="chips" role="radiogroup" aria-labelledby="distanceLabel" id="distanceChips">
+                  <label class="chip"><input type="radio" name="distance" value="25" /><span>25 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="50" /><span>50 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="100" checked /><span>100 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="200" /><span>200 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="400" /><span>400 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="800" /><span>800 m</span></label>
+                  <label class="chip"><input type="radio" name="distance" value="1500" /><span>1 500 m</span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="calcMin">Temps objectif</label>
+                <div class="time-inputs">
+                  <div class="time-field">
+                    <input id="calcMin" name="min" type="number" inputmode="numeric" min="0" max="180" step="1" placeholder="0" autocomplete="off" />
+                    <span>minutes</span>
+                  </div>
+                  <span class="time-sep" aria-hidden="true">:</span>
+                  <div class="time-field">
+                    <input id="calcSec" name="sec" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="00" autocomplete="off" />
+                    <span>secondes</span>
+                  </div>
+                  <span class="time-sep" aria-hidden="true">.</span>
+                  <div class="time-field">
+                    <input id="calcHun" name="hun" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="00" autocomplete="off" />
+                    <span>centièmes</span>
+                  </div>
+                  <div class="time-preview">
+                    <span>Temps lu</span>
+                    <strong class="num" id="calcTimePreview">00:00.00</strong>
+                  </div>
+                </div>
+                <p class="field-hint">Exemple : 2 min 04 s 35 centièmes pour un 200 m en 2:04.35.</p>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="modeLabel">Mode de calcul</span>
+                <div class="seg seg--mode" role="radiogroup" aria-labelledby="modeLabel">
+                  <label class="seg-opt">
+                    <input type="radio" name="mode" value="regular" checked />
+                    <span><strong>Régulier</strong><small>Répartition égale sur la distance</small></span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="mode" value="custom" />
+                    <span><strong>Personnalisé</strong><small>Modifiez chaque passage</small></span>
+                  </label>
+                </div>
+                <p class="field-hint" id="calcModeHint">Chaque longueur reçoit le même temps. Les centièmes restants sont répartis sans erreur d'arrondi.</p>
+              </div>
+
+              <p class="form-error" id="calcError" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  Calculer mes passages
+                </button>
+                <button class="btn btn-ghost" type="button" id="calcResetBtn">Réinitialiser</button>
+              </div>
+            </form>
+
+            <article class="card results-card" id="calcResults" hidden>
+              <header class="results-head">
+                <div>
+                  <p class="eyebrow">Temps final visé</p>
+                  <p class="results-target num" id="resTarget">00:00.00</p>
+                  <div class="badges" id="resBadges"></div>
+                </div>
+                <div class="results-stats">
+                  <div><span>Longueurs</span><strong class="num" id="resLengths">–</strong></div>
+                  <div><span>Moyenne / longueur</span><strong class="num" id="resAvgLength">–</strong></div>
+                  <div><span>Allure / 100 m</span><strong class="num" id="resAvg100">–</strong></div>
+                </div>
+              </header>
+
+              <div class="custom-bar" id="customBar" hidden>
+                <p>
+                  <strong>Mode personnalisé.</strong> Modifiez le temps d'une longueur (ex. <code>15.20</code> ou <code>1:02.35</code>). Les temps cumulés se recalculent aussitôt.
+                </p>
+                <div class="custom-bar-actions">
+                  <span class="custom-diff" id="customDiff"></span>
+                  <button class="btn btn-ghost btn-sm" type="button" id="resetCustomBtn">Répartir régulièrement</button>
+                </div>
+              </div>
+              <p class="form-error" id="customError" role="alert" hidden></p>
+
+              <div class="table-wrap" id="resTableWrap">
+                <table class="split-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Distance</th>
+                      <th scope="col">Temps cumulé</th>
+                      <th scope="col">Temps du segment</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resRows"></tbody>
+                </table>
+              </div>
+
+              <footer class="results-foot">
+                <div class="results-save">
+                  <button class="btn btn-primary" type="button" id="saveCalcBtn" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z" /><path d="M8 4v5h7V4M8 20v-6h8v6" /></svg>
+                    Enregistrer ce calcul
+                  </button>
+                  <span class="save-status" id="saveStatus" role="status"></span>
+                </div>
+                <p class="results-note">Il s'agit d'un temps objectif (visé), pas d'un temps réalisé en compétition.</p>
+              </footer>
+            </article>
+          </section>
+
+          <!-- ============ HISTORIQUE ============ -->
+          <section class="view" id="view-historique" data-view="historique" hidden>
+            <div class="page-head">
+              <p class="eyebrow">Historique</p>
+              <h1>Mes calculs enregistrés</h1>
+              <p class="page-sub">Retrouvez, filtrez, comparez et supprimez vos objectifs chronométriques. Les données restent dans ce navigateur.</p>
+            </div>
+
+            <div class="card toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+                <input type="search" id="histSearch" placeholder="Rechercher (distance, temps, mode, date…)" aria-label="Rechercher un calcul" autocomplete="off" />
+              </div>
+              <div class="toolbar-filters">
+                <label class="select-field">
+                  <span>Distance</span>
+                  <select id="histDistance" aria-label="Filtrer par distance">
+                    <option value="">Toutes</option>
+                    <option value="25">25 m</option>
+                    <option value="50">50 m</option>
+                    <option value="100">100 m</option>
+                    <option value="200">200 m</option>
+                    <option value="400">400 m</option>
+                    <option value="800">800 m</option>
+                    <option value="1500">1 500 m</option>
+                  </select>
+                </label>
+                <label class="select-field">
+                  <span>Bassin</span>
+                  <select id="histBasin" aria-label="Filtrer par bassin">
+                    <option value="">Tous</option>
+                    <option value="25">25 m</option>
+                    <option value="50">50 m</option>
+                  </select>
+                </label>
+                <label class="select-field select-field--sort">
+                  <span>Tri</span>
+                  <select id="histSort" aria-label="Trier les calculs">
+                    <option value="recent">Plus récent</option>
+                    <option value="oldest">Plus ancien</option>
+                    <option value="fastest">Temps objectif croissant</option>
+                    <option value="slowest">Temps objectif décroissant</option>
+                  </select>
+                </label>
+                <button class="btn btn-ghost btn-sm" type="button" id="histClearFilters" hidden>Effacer les filtres</button>
+              </div>
+            </div>
+
+            <div class="hist-bar">
+              <p class="hist-count" id="histCount"></p>
+              <div class="hist-actions">
+                <button class="btn btn-secondary btn-sm" type="button" id="compareBtn" disabled>Comparer la sélection</button>
+                <button class="btn btn-danger-ghost btn-sm" type="button" id="deleteSelectedBtn" disabled>Supprimer la sélection</button>
+              </div>
+            </div>
+
+            <article class="card compare-panel" id="comparePanel" hidden>
+              <header class="panel-head">
+                <div>
+                  <h2>Comparaison des objectifs</h2>
+                  <p class="panel-sub">Temps de passage visés, cumulés selon la distance. Plus la courbe est basse, plus l'objectif est rapide.</p>
+                </div>
+                <button class="icon-btn" type="button" id="compareClose" aria-label="Fermer la comparaison">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              </header>
+              <div class="chart-box chart-box--compare">
+                <canvas id="compareChart" aria-label="Comparaison des temps cumulés" role="img"></canvas>
+              </div>
+              <div class="table-wrap">
+                <table class="compare-table" id="compareTable"></table>
+              </div>
+            </article>
+
+            <div class="hist-list" id="histList"></div>
+            <div class="empty card" id="histEmpty" hidden></div>
+          </section>
+
+          <!-- ============ ANALYSE ============ -->
+          <section class="view" id="view-analyse" data-view="analyse" hidden>
+            <div class="page-head">
+              <p class="eyebrow">Analyse</p>
+              <h1>Analyse des performances</h1>
+              <p class="page-sub">Statistiques de vos temps objectifs enregistrés. Objectif nage ne dispose que de vos calculs : aucun temps réel nagé n'est inventé.</p>
+            </div>
+
+            <p class="notice" id="analyseNotice">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5h.01" /></svg>
+              <span>Ces statistiques portent sur des <strong>objectifs chronométriques visés</strong>, et non sur des performances réellement réalisées.</span>
+            </p>
+
+            <div class="stats-row stats-row--4">
+              <article class="stat-card card">
+                <p class="stat-label">Total des calculs</p>
+                <p class="stat-value num" id="anTotal">0</p>
+                <p class="stat-sub">Objectifs enregistrés</p>
+              </article>
+              <article class="stat-card card">
+                <p class="stat-label">Distance la plus utilisée</p>
+                <p class="stat-value num" id="anTopDistance">–</p>
+                <p class="stat-sub" id="anTopDistanceSub">Aucun calcul</p>
+              </article>
+              <article class="stat-card card">
+                <p class="stat-label">Bassin dominant</p>
+                <p class="stat-value num" id="anTopBasin">–</p>
+                <p class="stat-sub" id="anTopBasinSub">Aucun calcul</p>
+              </article>
+              <article class="stat-card card">
+                <p class="stat-label">Distances différentes</p>
+                <p class="stat-value num" id="anDistinct">0</p>
+                <p class="stat-sub">Sur 7 distances possibles</p>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Distances les plus utilisées</h2>
+                    <p class="panel-sub">Nombre de calculs enregistrés par distance.</p>
+                  </div>
+                </header>
+                <div class="chart-box" id="distChartWrap">
+                  <canvas id="chartDistances" aria-label="Nombre de calculs par distance" role="img"></canvas>
+                </div>
+                <div class="empty empty--inline" id="emptyDistances" hidden><p>Aucune donnée pour le moment.</p></div>
+              </article>
+
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Répartition entre bassins</h2>
+                    <p class="panel-sub">Part des calculs en bassin de 25 m et de 50 m.</p>
+                  </div>
+                </header>
+                <div class="chart-box chart-box--donut" id="basinChartWrap">
+                  <canvas id="chartBasins" aria-label="Répartition des calculs entre bassin de 25 m et 50 m" role="img"></canvas>
+                </div>
+                <div class="empty empty--inline" id="emptyBasins" hidden><p>Aucune donnée pour le moment.</p></div>
+              </article>
+            </div>
+
+            <article class="card panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Évolution des objectifs chronométriques</h2>
+                  <p class="panel-sub">Chaque point est un temps objectif enregistré, du plus ancien au plus récent. Axe inversé : monter signifie un objectif plus rapide.</p>
+                </div>
+                <label class="select-field select-field--inline">
+                  <span>Distance</span>
+                  <select id="evoDistance" aria-label="Distance à afficher dans l'évolution"></select>
+                </label>
+              </header>
+              <div class="chart-box" id="evoChartWrap">
+                <canvas id="chartEvolution" aria-label="Évolution des temps objectifs enregistrés" role="img"></canvas>
+              </div>
+              <div class="empty empty--inline" id="emptyEvolution" hidden><p>Enregistrez plusieurs calculs sur une même distance pour voir l'évolution de vos objectifs.</p></div>
+            </article>
+
+            <article class="card panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Temps objectifs enregistrés</h2>
+                  <p class="panel-sub">Dernier objectif visé pour chaque distance, avec le nombre de calculs associés.</p>
+                </div>
+              </header>
+              <div id="anGoalsWrap"></div>
+            </article>
+          </section>
+
+          <!-- ============ PARAMÈTRES ============ -->
+          <section class="view" id="view-parametres" data-view="parametres" hidden>
+            <div class="page-head">
+              <p class="eyebrow">Paramètres</p>
+              <h1>Préférences</h1>
+              <p class="page-sub">Personnalisez votre espace Objectif nage. Les réglages sont enregistrés dans ce navigateur.</p>
+            </div>
+
+            <div class="settings-grid">
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Profil</h2>
+                    <p class="panel-sub">Utilisé pour le message de bienvenue du tableau de bord.</p>
+                  </div>
+                </header>
+                <label class="field-label" for="setName">Prénom ou pseudonyme</label>
+                <input class="text-input" id="setName" type="text" maxlength="40" placeholder="Ex. : Léa" autocomplete="off" />
+              </article>
+
+              <article class="card panel">
+                <header class="panel-head">
+                  <div>
+                    <h2>Valeurs par défaut du calculateur</h2>
+                    <p class="panel-sub">Bassin et distance présélectionnés à l'ouverture du calculateur.</p>
+                  </div>
+                </header>
+                <div class="form-row">
+                  <label class="field-label" for="setBasin">Bassin par défaut</label>
+                  <select class="text-input" id="setBasin">
+                    <option value="25">Bassin de 25 m</option>
+                    <option value="50">Bassin de 50 m</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label class="field-label" for="setDistance">Distance par défaut</label>
+                  <select class="text-input" id="setDistance">
+                    <option value="25">25 m</option>
+                    <option value="50">50 m</option>
+                    <option value="100">100 m</option>
+                    <option value="200">200 m</option>
+                    <option value="400">400 m</option>
+                    <option value="800">800 m</option>
+                    <option value="1500">1 500 m</option>
+                  </select>
+                </div>
+              </article>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-primary" type="button" id="saveSettingsBtn">Enregistrer les préférences</button>
+              <span class="save-status" id="settingsStatus" role="status"></span>
+            </div>
+
+            <article class="card panel danger-zone">
+              <header class="panel-head">
+                <div>
+                  <h2>Données locales</h2>
+                  <p class="panel-sub" id="clearHistoryInfo">Vos calculs sont stockés uniquement dans ce navigateur.</p>
+                </div>
+              </header>
+              <div class="danger-actions">
+                <button class="btn btn-danger-ghost" type="button" id="clearHistoryBtn">Effacer tout l'historique</button>
+                <span class="save-status" id="clearHistoryStatus" role="status"></span>
+              </div>
+            </article>
+
+            <article class="card panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Évolutions prévues</h2>
+                  <p class="panel-sub">L'architecture sépare les calculs, les données et l'interface pour ajouter ces fonctions plus tard.</p>
+                </div>
+              </header>
+              <ul class="roadmap">
+                <li><span class="tag">À venir</span> Comptes utilisateurs</li>
+                <li><span class="tag">À venir</span> Synchronisation cloud</li>
+                <li><span class="tag">À venir</span> Espace entraîneur</li>
+                <li><span class="tag">À venir</span> Partage de performances</li>
+                <li><span class="tag">À venir</span> Export PDF</li>
+              </ul>
+            </article>
+          </section>
+        </main>
+
+        <footer class="site-foot">
+          <span>Objectif nage — Maîtrisez votre allure.</span>
+          <span>Données locales · Aucun compte requis</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============ MODALE DÉTAIL ============ -->
+    <div class="modal-backdrop" id="detailModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <header class="modal-head">
+          <div>
+            <p class="eyebrow">Détail du calcul</p>
+            <h2 id="detailTitle">Temps de passage</h2>
+          </div>
+          <button class="icon-btn" type="button" id="detailClose" aria-label="Fermer le détail">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <div class="modal-body" id="detailContent"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendor/chart.umd.min.js"></script>
+    <script src="assets/js/calc.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
